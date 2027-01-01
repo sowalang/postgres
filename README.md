@@ -67,14 +67,15 @@ Zapytanie albo wartości, których nie ma na liście, kończą się `QueryFailed
 - **Hasło** baza sprawdza przez SCRAM-SHA-256, domyślne od PostgreSQL 14. Starego MD5 biblioteka nie zna.
 - **Zerwane połączenie** wraca samo przy następnym zapytaniu. To, które zostało przerwane, kończy się `TcpError` i nie wiadomo, czy baza je wykonała. Biblioteka go nie powtarza.
 - **Powtarzane zapytania** baza analizuje raz na połączenie.
-- **Jedno połączenie na program.** W programie z `Server` długie zapytanie wstrzymuje pozostałe żądania.
+- **Połączenia.** Program z `Server` otwiera ich do 10, więc długie zapytanie nie wstrzymuje innych żądań. Zwykły program ma jedno.
+- **Zmiana, która zależy od obecnej wartości,** musi być jednym zapytaniem, np. `update accounts set balance = balance - $1 where id = $2 and balance >= $1`. Między osobnym `select` a `update` inne żądanie może zmienić ten sam wiersz.
 - **Transakcja** to lista zapytań znana z góry. Zapytanie nie może zależeć od wyniku poprzedniego.
 - **Daty:** `DateTime` w Sowie nie ma strefy ani ułamków sekund, więc `as` je pomija. Pełny zapis daje `texts`.
 - **Duże liczby:** `Int` mieści się w ±2⁵³. Większy `bigint` czyta `texts`.
 
 ## Czego nie ma
 
-Kilku połączeń naraz, `LISTEN`/`NOTIFY`, `COPY` do pliku, wyników czytanych po kawałku (cały wynik jest w pamięci) i adresów przez gniazdo Uniksa.
+`LISTEN`/`NOTIFY`, `COPY` do pliku, wyników czytanych po kawałku (cały wynik jest w pamięci) i adresów przez gniazdo Uniksa.
 
 ## Zmiany w bibliotece
 
