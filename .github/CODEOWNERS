@@ -1,0 +1,4 @@
+# Specyfikacja i zasoby wymagają zgody właściciela w PR, tak samo jak atrapa serwera, której kod człowiek czyta.
+sowa.toml              @marcin
+src/                   @marcin
+impl/server.impl.sowa  @marcin
