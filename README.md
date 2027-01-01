@@ -1,6 +1,6 @@
 # postgres
 
-Biblioteka w języku [Sowa](https://github.com/marcin/sowa): klient bazy PostgreSQL. Cały protokół jest napisany w Sowie: logowanie, zapytania, transakcje i hurtowe wstawianie. W małych zapytaniach i JSON-ie jest w czołówce sterowników, a milion wierszy czyta wolniej niż najlepsze ([pomiary](docs/porownanie.md)). Przykładowy program: [tasks](https://github.com/marcin/sowa/tree/main/examples/tasks).
+Biblioteka w języku [Sowa](https://github.com/sowalang/sowa): klient bazy PostgreSQL. Cały protokół jest napisany w Sowie: logowanie, zapytania, transakcje i hurtowe wstawianie. W małych zapytaniach i JSON-ie jest w czołówce sterowników, a milion wierszy czyta wolniej niż najlepsze ([pomiary](docs/porownanie.md)). Przykładowy program: [tasks](https://github.com/sowalang/sowa/tree/main/examples/tasks).
 
 ```sh
 sowa add https://github.com/sowalang/postgres
@@ -83,7 +83,7 @@ sowa check
 sowa test
 ```
 
-Testy działają bez bazy. Z prawdziwym serwerem, także przez TLS, sprawdza bibliotekę [test w repozytorium Sowy](https://github.com/marcin/sowa/blob/main/compiler/tests/postgres.rs).
+Testy działają bez bazy. Z prawdziwym serwerem, także przez TLS, sprawdza bibliotekę [test w repozytorium Sowy](https://github.com/sowalang/sowa/blob/main/compiler/tests/postgres.rs).
 
 Wersja to tag `vX.Y.Z`. Wydanego tagu się nie przesuwa: programy mają w `sowa.toml` hash plików i odrzucą inną treść. Poprawka to zawsze nowa wersja.
 
