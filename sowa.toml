@@ -5,3 +5,6 @@ name = "postgres"
 # Atrapa serwera dla przykładów i testów biblioteki. Aplikacja ma własne zasoby.
 [resources.test]
 db = { type = "Tcp", fake = "test_server" }
+
+[libraries]
+crypto = { git = "https://github.com/sowalang/crypto", version = "0.2.0", commit = "40001b869a8f5b49ca54a37e5ea16266a8a206cc", hash = "sha384-ba4ad78893f2baf29f26950e235e4d880023432649436f5e5dc3dc8115254a9b6c8354bbdfb01e3ab8b3145830ca0047" }

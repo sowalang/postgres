@@ -11,7 +11,7 @@ fn connect(db: Tcp) -> Ready | QueryFailed | TcpError
   name = user(db.url(), login)
   password = drop_prefix(login, name + ":")
   var inbox = try db.ask(greeting(name, database(db.url()), limit))
-  nonce = base64(db.nonce())
+  nonce = crypto.base64(db.nonce())
   var signature = ""
   var from = 0
   while true

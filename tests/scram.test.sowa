@@ -5,15 +5,3 @@ fn prove(password: String, nonce: String, challenge: String) -> Proof | LoginErr
   example prove("pencil", "abc", "r=abcd,s=AAAA,i=1000001") == BadChallenge
   example prove("pencil", "abc", "r=abcd,s=A*AA,i=4096") == BadChallenge
   example prove("pencil", "abc", "") == BadChallenge
-
-fn base64(b: Bytes) -> String
-  property from_base64(base64(b)) == b
-  example base64(bytes([])) == ""
-  example base64(to_bytes("Sow")) == "U293"
-  example base64(to_bytes("So")) == "U28="
-  example base64(bytes([255, 254, 253])) == "//79"
-
-fn from_base64(text: String) -> Bytes | LoginError
-  example from_base64("") == bytes([])
-  example from_base64("U28=") == to_bytes("So")
-  example from_base64("====") == BadChallenge
