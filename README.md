@@ -86,3 +86,7 @@ sowa test
 Testy działają bez bazy. Z prawdziwym serwerem, także przez TLS, sprawdza bibliotekę [test w repozytorium Sowy](https://github.com/marcin/sowa/blob/main/compiler/tests/postgres.rs).
 
 Wersja to tag `vX.Y.Z`. Wydanego tagu się nie przesuwa: programy mają w `sowa.toml` hash plików i odrzucą inną treść. Poprawka to zawsze nowa wersja.
+
+## Licencja
+
+[MIT](LICENSE)
