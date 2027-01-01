@@ -1,3 +1,11 @@
+fn greeting(name: String, base: String, limit: String) -> Bytes
+  example
+    settings = "user|jan|client_encoding|UTF8|DateStyle|ISO|database|sklep|statement_timeout|5s||"
+    greeting("jan", "sklep", "5s") == bytes([0, 0, 0, 89, 0, 3, 0, 0]) + to_bytes(join(split(settings, "|"), char(0)))
+  example
+    settings = "user|jan|client_encoding|UTF8|DateStyle|ISO||"
+    greeting("jan", "", "") == bytes([0, 0, 0, 53, 0, 3, 0, 0]) + to_bytes(join(split(settings, "|"), char(0)))
+
 fn database(url: String) -> String
   example database("postgres://localhost:5432/sklep?x=1") == "sklep"
   example database("postgres://localhost:5432/") == ""
@@ -7,3 +15,12 @@ fn user(url: String, login: String) -> String
   example user("postgres://localhost:5432/sklep", "") == ""
   example user("postgres://localhost:5432/sklep", "ola:ma:dwukropek") == "ola"
   example user("postgres://%C5%BCuk@localhost:5432/sklep", "") == "żuk"
+
+fn time_limit(url: String) -> String | QueryFailed
+  example time_limit("postgres://localhost:5432?statement_timeout=250ms") == "250ms"
+  example time_limit("postgres://localhost:5432/sklep?") == ""
+  example (time_limit("postgres://localhost:5432/sklep?statment_timeout=5s") as QueryFailed or return false).code == "22023"
+  example (time_limit("postgres://localhost:5432/sklep?statement_timeout=5") as QueryFailed or return false).code == "22023"
+  example (time_limit("postgres://localhost:5432/sklep?statement_timeout=0s") as QueryFailed or return false).code == "22023"
+  example (time_limit("postgres://localhost:5432/sklep?statement_timeout=5s&sslmode=require") as QueryFailed or return false).code == "22023"
+  example (time_limit("postgres://localhost:5432/sklep?statement_timeout=5s?") as QueryFailed or return false).code == "22023"

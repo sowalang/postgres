@@ -42,6 +42,18 @@ Wartości idą osobno od SQL, więc nie zmienią jego treści. Wszystkie funkcje
 | wstawić dużo wierszy | `insert_all` |
 | szukać po liście wartości | `array`, np. `where id = any($1)` |
 
+## Limit czasu zapytania
+
+Ile najwyżej może trwać jedno zapytanie, mówi koniec adresu:
+
+```toml
+url = "postgres://db.firma.pl:5432/sklep?statement_timeout=5s"
+```
+
+Dłuższe zapytanie baza przerwie, a program dostanie `QueryFailed` z kodem `57014`. Połączenie działa dalej. Jednostki to `ms`, `s`, `min` i `h`.
+
+W serwerze ustaw ten limit zawsze. Bez niego 10 zawieszonych zapytań zajmie wszystkie połączenia. Samo [`max_request_seconds`](https://github.com/sowalang/sowa/blob/main/docs/design.md#limity-programu-program-w-sowatoml) kończy tylko żądanie, a baza liczy dalej. Przydaje się razem z limitem, bo działa także wtedy, gdy zamilknie cały serwer bazy albo sieć.
+
 ## Testy bez bazy
 
 `sowa test` nie łączy się z bazą. Odpowiada za nią atrapa, która zna zapytania programu:
@@ -68,6 +80,8 @@ Zapytanie albo wartości, których nie ma na liście, kończą się `QueryFailed
 - **Szyfrowanie (TLS) jest obowiązkowe**, poza bazą na tym samym komputerze. Certyfikat musi pasować do nazwy serwera. Gdy podpisał go własny urząd, jego plik podaje `ca` w `sowa.toml`. Na macOS działa TLS 1.2, ale nie 1.3, więc serwer, który przyjmuje tylko 1.3, odmówi połączenia.
 - **Hasło** baza sprawdza przez SCRAM-SHA-256, domyślne od PostgreSQL 14. Starego MD5 biblioteka nie zna.
 - **Zerwane połączenie** wraca samo przy następnym zapytaniu. To, które zostało przerwane, kończy się `TcpError` i nie wiadomo, czy baza je wykonała. Biblioteka go nie powtarza.
+- **Limit czasu** liczy się osobno dla każdego zapytania, także w transakcji.
+- **Inne ustawienia w adresie**, np. `sslmode`, to błąd przy łączeniu, a nie coś, co biblioteka pominie.
 - **Powtarzane zapytania** baza analizuje raz na połączenie.
 - **Połączenia.** Program z `Server` otwiera ich do 10, więc długie zapytanie nie wstrzymuje innych żądań. Zwykły program ma jedno.
 - **Zmiana, która zależy od obecnej wartości,** musi być jednym zapytaniem, np. `update accounts set balance = balance - $1 where id = $2 and balance >= $1`. Między osobnym `select` a `update` inne żądanie może zmienić ten sam wiersz.
