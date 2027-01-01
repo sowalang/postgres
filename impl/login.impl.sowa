@@ -1,6 +1,7 @@
 fn connect(db: Tcp) -> Ready | QueryFailed | TcpError
   if not try db.open()
     return Connected
+  limit = try time_limit(db.url())
   if db.needs_tls()
     // Jeden bajt "S" i nic więcej: reszta przyszłaby bez szyfrowania, więc mógł ją dopisać ktoś po drodze.
     if (try db.ask(int32(8) + int32(80877103))) != to_bytes("S")
@@ -9,12 +10,7 @@ fn connect(db: Tcp) -> Ready | QueryFailed | TcpError
   login = try db.login()
   name = user(db.url(), login)
   password = drop_prefix(login, name + ":")
-  base = database(db.url())
-  var body = int32(196608) + pair("user", name) + pair("client_encoding", "UTF8") + pair("DateStyle", "ISO")
-  if base != ""
-    body = body + pair("database", base)
-  body = body + bytes([0])
-  var inbox = try db.ask(int32(len(body) + 4) + body)
+  var inbox = try db.ask(greeting(name, database(db.url()), limit))
   nonce = base64(db.nonce())
   var signature = ""
   var from = 0
@@ -57,6 +53,14 @@ fn connect(db: Tcp) -> Ready | QueryFailed | TcpError
       if not contains([0, 3, 10, 11, 12], step)
         return refused("serwer chce logowania, którego biblioteka nie zna; ustaw w bazie scram-sha-256")
 
+fn greeting(name: String, base: String, limit: String) -> Bytes
+  var body = int32(196608) + pair("user", name) + pair("client_encoding", "UTF8") + pair("DateStyle", "ISO")
+  if base != ""
+    body = body + pair("database", base)
+  if limit != ""
+    body = body + pair("statement_timeout", limit)
+  return int32(len(body) + 5) + body + bytes([0])
+
 fn refused(message: String) -> QueryFailed
   return QueryFailed(code: "28000", message: message)
 
@@ -87,6 +91,14 @@ fn user(url: String, login: String) -> String
   match split(at(after_host(url), 0), "@")
     [name, _] => return decoded(name)
     _ => return ""
+
+fn time_limit(url: String) -> String | QueryFailed
+  settings = drop_prefix(url, at(split(url, "?"), 0))
+  if contains(["", "?"], settings)
+    return ""
+  if not matches(settings, "^\\?statement_timeout=[1-9][0-9]*(ms|s|min|h)$")
+    return QueryFailed(code: "22023", message: "w adresie bazy po ? może stać tylko limit czasu z jednostką, np. ?statement_timeout=5s")
+  return drop_prefix(settings, "?statement_timeout=")
 
 // Znak zapisany w adresie jako % i dwie cyfry szesnastkowe, np. %20 to spacja.
 fn decoded(text: String) -> String
