@@ -1,6 +1,6 @@
 # postgres
 
-Biblioteka w języku [Sowa](https://github.com/marcin/sowa): klient bazy PostgreSQL. Cały protokół jest napisany w Sowie: logowanie, zapytania, transakcje i hurtowe wstawianie. W małych zapytaniach i JSON-ie jest w czołówce sterowników, a milion wierszy czyta wolniej niż najlepsze ([pomiary](docs/porownanie.md)). Przykładowy program: [tasks](https://github.com/marcin/sowa/tree/main/examples/tasks).
+Biblioteka w języku [Sowa](https://github.com/sowalang/sowa): klient bazy PostgreSQL. Cały protokół jest napisany w Sowie: logowanie, zapytania, transakcje i hurtowe wstawianie. W małych zapytaniach i JSON-ie jest w czołówce sterowników, a milion wierszy czyta wolniej niż najlepsze ([pomiary](docs/porownanie.md)). Przykładowy program: [tasks](https://github.com/sowalang/sowa/tree/main/examples/tasks).
 
 ```sh
 sowa add https://github.com/sowalang/postgres
@@ -84,7 +84,7 @@ sowa test
 sowa review --base main
 ```
 
-Testy działają bez bazy. Z prawdziwym serwerem, także przez TLS, sprawdza bibliotekę [test w repozytorium Sowy](https://github.com/marcin/sowa/blob/main/compiler/tests/postgres.rs).
+Testy działają bez bazy. Z prawdziwym serwerem, także przez TLS, sprawdza bibliotekę [test w repozytorium Sowy](https://github.com/sowalang/sowa/blob/main/compiler/tests/postgres.rs).
 
 Wynik tych poleceń wklej do opisu PR. Resztę opisu, czyli co ma przejrzeć człowiek, tłumaczy [Opis PR w Sowie](https://github.com/sowalang/sowa/blob/main/docs/pull-requests.md).
 
