@@ -44,6 +44,8 @@ Wartości idą osobno od SQL, więc nie zmienią jego treści. Wszystkie funkcje
 
 ## Limit czasu zapytania
 
+**Zadziała dopiero w następnej wersji, jeszcze niewydanej.** Wersja 0.1.0 pomija wszystko po `?` w adresie: nie ma wtedy ani limitu, ani błędu.
+
 Ile najwyżej może trwać jedno zapytanie, mówi koniec adresu:
 
 ```toml
