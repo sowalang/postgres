@@ -2,6 +2,8 @@
 
 Biblioteka w języku [Sowa](https://github.com/sowalang/sowa): klient bazy PostgreSQL. Cały protokół jest napisany w Sowie: logowanie, zapytania, transakcje i hurtowe wstawianie. W małych zapytaniach i JSON-ie jest w czołówce sterowników, a milion wierszy czyta wolniej niż najlepsze ([pomiary](docs/porownanie.md)). Przykładowy program: [tasks](https://github.com/sowalang/sowa/tree/main/examples/tasks).
 
+**Wersje 0.x są próbne.** Funkcje i typy mogą się zmienić w każdej wersji.
+
 ```sh
 sowa add https://github.com/sowalang/postgres
 ```
