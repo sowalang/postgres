@@ -14,7 +14,7 @@ sowa add https://github.com/sowalang/postgres
 
 ```toml
 [resources]
-db = { type = "Tcp", url = "postgres://db.firma.pl:5432/sklep", login_env = "DB_LOGIN", only = ["postgres"] }
+db = { type = "Tcp", url = "postgres://db.webid.pl:5432/sklep", login_env = "DB_LOGIN", only = ["postgres"] }
 ```
 
 `DB_LOGIN` to zmienna środowiskowa z tekstem `użytkownik:hasło`. Program łączy się przy pierwszym zapytaniu.
@@ -49,7 +49,7 @@ Wartości idą osobno od SQL, więc nie zmienią jego treści. Wszystkie funkcje
 Ile najwyżej może trwać jedno zapytanie, mówi koniec adresu:
 
 ```toml
-url = "postgres://db.firma.pl:5432/sklep?statement_timeout=5s"
+url = "postgres://db.webid.pl:5432/sklep?statement_timeout=5s"
 ```
 
 Dłuższe zapytanie baza przerwie, a program dostanie `QueryFailed` z kodem `57014`. Połączenie działa dalej. Jednostki to `ms`, `s`, `min` i `h`.
